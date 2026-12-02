@@ -87,7 +87,7 @@ in
       DEVENV_CONF="${vhostConfig}"
       DEVENV_CONF_SSL="${vhostConfigSSL}"
 
-      if ! cmp -s "$APACHE_CONFIG" "$DEVENV_CONF"; then
+      if ! cmp -s "$APACHE_CONF" "$DEVENV_CONF" || ! cmp -s "$APACHE_CONF_SSL" "$DEVENV_CONF_SSL"; then
         echo "Configuring Vhost for ${ServerName}"
         sudo cp -f "$DEVENV_CONF" "$APACHE_CONF"
         sudo cp -f "$DEVENV_CONF_SSL" "$APACHE_CONF_SSL"
